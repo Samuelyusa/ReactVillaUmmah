@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  MapPin, Star, Users, Bed, Sofa, Bath, Wifi, Car, Utensils, Heart, Phone, Mail, Calendar, 
-  Map, Camera, ShoppingBag, Waves, Mountain, TreePine, X, Menu, Home, Image, MapIcon, 
-  MessageCircle, ChevronRight, ChevronLeft 
+  MapPin, Star, Users, Bed, Sofa, Bath, Wifi, Car, Utensils, House, Phone, Mail, Calendar, 
+  Map, Camera, ShoppingBag, Waves, Mountain, TreePine, X, Menu, Home, Image, MapIcon, WavesLadder,HandHelping,
+  MessageCircle, ChevronRight, ChevronLeft, MicVocal, Gamepad2, FlameKindling, Instagram
 } from 'lucide-react';
 
 const App = () => {
@@ -11,19 +11,23 @@ const App = () => {
 
   const propertyData = {
     name: "Villa Ummah",
-    location: "Komplek Villa Kusuma Pinus, Kota Batu, Jawa Timur,  Indonesia",
+    location: "Komplek Villa Kusuma Pinus No. M-75, Kota Batu, Jawa Timur,  Indonesia",
     description: "Temukan kenyamanan dan kebersamaan di Villa Ummah, pilihan terbaik untuk liburan keluarga, rombongan, atau acara spesial Anda. Terletak di Komplek Villa Kusuma Pinus No. M75, Kota Batu – Malang, villa ini menawarkan suasana sejuk, tenang, dan fasilitas lengkap untuk istirahat yang sempurna.",
     indorSpace: "$299",
-    rating: 4.9,
+    rating: 5,
     reviews: 33,
     bedrooms: 9,
     bathrooms: 9,
     maxGuests: '40++',
     amenities: [
-      { icon: <Wifi className="w-5 h-5" />, name: "High-speed WiFi" },
-      { icon: <Car className="w-5 h-5" />, name: "Free Parking" },
-      { icon: <Utensils className="w-5 h-5" />, name: "Full Kitchen" },
-      { icon: <Heart className="w-5 h-5" />, name: "Pool & Garden" }
+      { icon: <Wifi className="w-5 h-5" />, name: "WiFi Kencang" },
+      { icon: <Car className="w-5 h-5" />, name: "Parkir Luas (Hingga 9 Mobil)" },
+      { icon: <Utensils className="w-5 h-5" />, name: "Dapur Lengkap" },
+      { icon: <WavesLadder className="w-5 h-5" />, name: "Kolam Renang Pribadi Luas" },
+      { icon: <HandHelping className="w-5 h-5" />, name: "Musholla Pribadi" },
+      { icon: <MicVocal className="w-5 h-5" />, name: "Karaoke" },
+      { icon: <Gamepad2 className="w-5 h-5" />, name: "Billiard" },
+      { icon: <FlameKindling className="w-5 h-5" />, name: "Gazebo (Rooftop)" }
     ]
   };
 
@@ -183,9 +187,12 @@ const App = () => {
   ];
 
   const contactInfo = {
-    phone: "+62 812-3456-7890",
-    email: "bookings@serenityvilla.com",
-    address: "Jalan Pantai Indah No. 123, Seminyak, Bali, Indonesia"
+    phone: "+62 813-3008-1830",
+    whatsapp: "+6281330081830",
+    text: encodeURIComponent("Assalamualaikum \nHalo, saya ingin menanyakan ketersediaan Villa Ummah untuk tanggal [isi tanggal]. \nApakah masih tersedia? Terima kasih sebelumnya."),
+    instagram: "villa_ummah",
+    address: "Komplek Villa Kusuma Pinus Blk. M No.75, Kota Batu, Jawa Timur, Indonesia",
+    gmapsUrl: "https://maps.app.goo.gl/UV7igMf51Lpx8VEY9"
   };
 
   const renderStars = (rating) => {
@@ -202,7 +209,7 @@ const App = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <Heart className="w-8 h-8 text-red-500 mr-2" />
+            <House className="w-8 h-8 text-red-500 mr-2" />
             <div className="font-bold text-xl text-gray-900">{propertyData.name}</div>
           </div>
           
@@ -213,21 +220,21 @@ const App = () => {
               className="text-gray-700 hover:text-blue-600 transition-colors flex items-center space-x-1"
             >
               <Image className="w-4 h-4" />
-              <span>Gallery</span>
+              <span>Galeri</span>
             </button>
             <button 
               onClick={() => {setCurrentPage('attractions'); setIsMenuOpen(false);}}
               className="text-gray-700 hover:text-blue-600 transition-colors flex items-center space-x-1"
             >
               <MapIcon className="w-4 h-4" />
-              <span>Attractions</span>
+              <span>Wisata</span>
             </button>
             <button 
               onClick={() => {setCurrentPage('reviews'); setIsMenuOpen(false);}}
               className="text-gray-700 hover:text-blue-600 transition-colors flex items-center space-x-1"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Reviews</span>
+              <span>Ulasan</span>
             </button>
             <button 
               onClick={() => {setCurrentPage('contact'); setIsMenuOpen(false);}}
@@ -423,7 +430,7 @@ const App = () => {
         </section>
 
         <section id="amenities" className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Amenities</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Fasilitas</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {propertyData.amenities.map((amenity, index) => (
               <div key={index} className="flex items-center space-x-3 p-4 bg-white rounded-lg shadow-sm">
@@ -469,34 +476,60 @@ const App = () => {
             ))}
           </div>
         </section>
-
         <section id="contact" className="bg-blue-50 rounded-2xl p-8">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Ready to Book?</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Booking Sekarang!</h2>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
-                <Phone className="w-8 h-8 text-blue-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-900 mb-2">Call Us</h3>
-                <p className="text-gray-700">{contactInfo.phone}</p>
+                <button
+                  onClick={() =>
+                    window.open(
+                      `https://wa.me/${contactInfo.whatsapp.replace('+', '')}?text=${contactInfo.text}`,
+                      '_blank')
+                  }
+                  className="focus:outline-none"
+                >
+                  <Phone className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                  <h3 className="font-semibold text-gray-900 mb-2">WhatsApp</h3>
+                  <p className="text-gray-700">{contactInfo.phone}</p>
+                </button>
               </div>
               <div className="text-center">
-                <Mail className="w-8 h-8 text-blue-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                <p className="text-gray-700">{contactInfo.email}</p>
+                <button
+                  onClick={() =>
+                    window.open(`https://instagram.com/${contactInfo.instagram}`, '_blank')
+                  }
+                  className="focus:outline-none"
+                >
+                  <Instagram className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                  <h3 className="font-semibold text-gray-900 mb-2">Instagram</h3>
+                  <p className="text-gray-700">{contactInfo.instagram}</p>
+                </button>
               </div>
               <div className="text-center">
-                <MapPin className="w-8 h-8 text-blue-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-900 mb-2">Location</h3>
-                <p className="text-gray-700 text-sm">{contactInfo.address}</p>
+                <button
+                  onClick={() =>
+                    window.open(contactInfo.gmapsUrl, '_blank')
+                  }
+                  className="focus:outline-none"
+                >
+                  <MapPin className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                  <h3 className="font-semibold text-gray-900 mb-2">Lokasi</h3>
+                  <p className="text-gray-700 text-sm">{contactInfo.address}</p>
+                </button>
               </div>
             </div>
             <div className="mt-8 text-center">
               <button 
-                onClick={() => setCurrentPage('contact')}
+                onClick={() => 
+                  window.open(
+                    `https://wa.me/${contactInfo.whatsapp.replace('+', '')}?text=${contactInfo.text}`,
+                    '_blank')
+                }
                 className="bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors inline-flex items-center"
               >
                 <Calendar className="w-5 h-5 mr-2" />
-                Check Availability & Book Now
+                Cek Ketersediaan di Tanggal Bookingmu!
               </button>
             </div>
           </div>
@@ -686,7 +719,7 @@ const App = () => {
       
       <footer className="bg-gray-900 text-white py-8 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p>&copy; 2024 {propertyData.name}. All rights reserved.</p>
+          <p>&copy; 2025 {propertyData.name}. All rights reserved.</p>
         </div>
       </footer>
     </div>
